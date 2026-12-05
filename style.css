@@ -1,0 +1,83 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9f6f0; /* Пастельный фон под стать картинке */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Контейнер для картинки */
+.image-wrapper {
+    position: relative; /* Важно! Чтобы кнопки позиционировались относительно картинки */
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.image-wrapper img {
+    width: 100%;
+    display: block;
+}
+
+/* Невидимые кликабельные зоны */
+.hotspot {
+    position: absolute;
+    width: 60px; /* Размер кликабельной зоны */
+    height: 60px;
+    background-color: rgba(255, 255, 255, 0); /* Прозрачный фон */
+    border: 2px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    transform: translate(-50%, -50%); /* Центрируем кнопку по координатам */
+    transition: all 0.3s ease;
+    font-size: 0; /* Скрываем текст внутри кнопки, если он не нужен */
+}
+
+/* Эффект при наведении (чтобы вы видели, куда нажимать при настройке) */
+.hotspot:hover {
+    background-color: rgba(255, 215, 0, 0.3); /* Легкий желтый отблеск */
+    border: 2px solid #ffd700;
+}
+
+/* Нижняя панель */
+.info-panel {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    width: 100%;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Класс, который добавляется при клике (подсветка) */
+.info-panel.active {
+    background-color: #ffeaa7; /* Желтая подсветка */
+    transform: scale(1.02); /* Легкое увеличение */
+}
+
+#displayWord {
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+#displayMeaning {
+    display: block;
+    font-size: 18px;
+    color: #666;
+}
