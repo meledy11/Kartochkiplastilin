@@ -1,28 +1,31 @@
-// Ждем загрузки страницы
 document.addEventListener('DOMContentLoaded', () => {
     const hotspots = document.querySelectorAll('.hotspot');
     const infoPanel = document.getElementById('infoPanel');
-    const displayWord = document.getElementById('displayWord');
+    
+    const displayChar = document.getElementById('displayChar');
+    const displayPy = document.getElementById('displayPy');
     const displayMeaning = document.getElementById('displayMeaning');
 
-    // Для каждой кнопки добавляем обработчик клика
     hotspots.forEach(hotspot => {
         hotspot.addEventListener('click', () => {
-            // Получаем данные из атрибутов кнопки
-            const word = hotspot.getAttribute('data-word');
+            // Получаем данные из невидимых кнопок в HTML
+            const char = hotspot.getAttribute('data-char');
+            const py = hotspot.getAttribute('data-py');
             const meaning = hotspot.getAttribute('data-meaning');
 
-            // Меняем текст в нижней панели
-            displayWord.textContent = word;
+            // Подставляем их в нижнюю панель
+            displayChar.textContent = char;
+            displayPy.textContent = py;
             displayMeaning.textContent = meaning;
 
-            // Добавляем класс для анимации подсветки
+            // Включаем анимацию (подсветку) панели
             infoPanel.classList.add('active');
 
-            // Убираем подсветку через 1.5 секунды (по желанию)
-            setTimeout(() => {
+            // Отключаем анимацию через 2 секунды
+            clearTimeout(window.panelTimeout);
+            window.panelTimeout = setTimeout(() => {
                 infoPanel.classList.remove('active');
-            }, 1500);
+            }, 2000);
         });
     });
 });
