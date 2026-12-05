@@ -10,53 +10,48 @@
 
     <div class="container">
         <div class="image-wrapper">
-            <!-- ВАША КАРТИНКА -->
             <img src="Map.jpeg" alt="Карта иероглифов">
 
-            <!-- КНОПКИ ДЛЯ КАЖДОЙ КАРТОЧКИ -->
+            <!-- КНОПКИ (оставляем как были, но без лишнего текста в атрибутах, если хотим) -->
+            <!-- Для удобства я оставил data-атрибуты, чтобы скрипт знал, что показывать -->
             
             <!-- Центр (心) -->
             <button class="hotspot" style="top: 51%; left: 50%; width: 120px; height: 120px;" 
-                    data-word="心 (xīn)" data-meaning="Сердце — основа чувств и мыслей"></button>
-            
+                    data-char="心" data-py="xīn" data-meaning="Сердце — основа чувств"></button>
             <!-- Верхняя (想) -->
             <button class="hotspot" style="top: 23%; left: 50%;" 
-                    data-word="想 (xiǎng)" data-meaning="Думать, скучать"></button>
-            
+                    data-char="想" data-py="xiǎng" data-meaning="Думать, скучать"></button>
             <!-- Верхняя левая (忍) -->
             <button class="hotspot" style="top: 27%; left: 22%;" 
-                    data-word="忍 (rěn)" data-meaning="Терпеть, сдерживаться"></button>
-            
+                    data-char="忍" data-py="rěn" data-meaning="Терпеть, сдерживаться"></button>
             <!-- Верхняя правая (思) -->
             <button class="hotspot" style="top: 28%; left: 78%;" 
-                    data-word="思 (sī)" data-meaning="Размышлять, обдумывать"></button>
-            
+                    data-char="思" data-py="sī" data-meaning="Размышлять, обдумывать"></button>
             <!-- Средняя левая (忘) -->
             <button class="hotspot" style="top: 51%; left: 18%;" 
-                    data-word="忘 (wàng)" data-meaning="Забывать"></button>
-            
+                    data-char="忘" data-py="wàng" data-meaning="Забывать"></button>
             <!-- Средняя правая (念) -->
             <button class="hotspot" style="top: 51%; left: 82%;" 
-                    data-word="念 (niàn)" data-meaning="Скучать, тосковать"></button>
-            
+                    data-char="念" data-py="niàn" data-meaning="Скучать, тосковать"></button>
             <!-- Нижняя левая (恋) -->
             <button class="hotspot" style="top: 72%; left: 23%;" 
-                    data-word="恋 (liàn)" data-meaning="Влюбляться"></button>
-            
+                    data-char="恋" data-py="liàn" data-meaning="Влюбляться"></button>
             <!-- Нижняя центральная (感) -->
             <button class="hotspot" style="top: 78%; left: 50%;" 
-                    data-word="感 (gǎn)" data-meaning="Чувство, ощущение"></button>
-            
+                    data-char="感" data-py="gǎn" data-meaning="Чувство, ощущение"></button>
             <!-- Нижняя правая (意) -->
             <button class="hotspot" style="top: 70%; left: 78%;" 
-                    data-word="意 (yì)" data-meaning="Смысл, значение"></button>
+                    data-char="意" data-py="yì" data-meaning="Смысл, значение"></button>
 
         </div>
 
-        <!-- Нижняя панель -->
+        <!-- НОВАЯ НИЖНЯЯ ПАНЕЛЬ -->
         <div class="info-panel" id="infoPanel">
-            <span id="displayWord">Нажмите на иероглиф на картинке</span>
-            <span id="displayMeaning"></span>
+            <div class="char-display" id="displayChar">心</div>
+            <div class="text-display">
+                <span id="displayPy">Нажмите на карточку</span>
+                <span id="displayMeaning"></span>
+            </div>
         </div>
     </div>
 
