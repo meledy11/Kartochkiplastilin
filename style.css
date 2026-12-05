@@ -33,24 +33,27 @@ body {
     display: block;
 }
 
-/* Невидимые кнопки поверх картинки (УВЕЛИЧЕНЫ ДО 110px) */
+/* Невидимые кнопки поверх картинки */
 .hotspot {
     position: absolute;
     width: 110px;  /* Большая зона нажатия */
-    height: 110px; /* Большая зона нажатия */
-    background-color: rgba(255, 0, 0, 0); /* Прозрачный фон */
-    border: none;
+    height: 110px;
+    background-color: rgba(255, 255, 255, 0); /* По умолчанию полностью прозрачные */
+    border: 2px solid transparent; /* Прозрачная рамка */
     border-radius: 50%;
     cursor: pointer;
     transform: translate(-50%, -50%);
-    transition: all 0.2s ease;
     z-index: 10;
+    /* Убираем плавность для мгновенного отклика */
 }
 
-/* Эффект при нажатии на саму карточку (вспышка) */
+/* ЭФФЕКТ НЕОНОВОГО БЕЖЕВОГО СВЕЧЕНИЯ ПРИ НАЖАТИИ */
 .hotspot:active {
-    background-color: rgba(255, 215, 0, 0.3); /* Золотистый отблеск */
-    box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+    background-color: rgba(245, 222, 179, 0.4); /* Полупрозрачный беж */
+    box-shadow: 0 0 25px 8px rgba(245, 222, 179, 0.8), /* Внешнее неоновое свечение */
+                inset 0 0 15px rgba(255, 255, 255, 0.9); /* Внутреннее свечение */
+    border: 2px solid rgba(255, 235, 205, 1); /* Яркая неоновая рамка */
+    transition: all 0.1s ease-out; /* Очень быстрое появление/исчезновение */
 }
 
 /* Нижняя панель */
@@ -71,22 +74,22 @@ body {
     border: 2px solid transparent;
 }
 
-/* Подсветка панели при клике */
+/* Подсветка панели при клике (тоже в бежевых тонах) */
 .info-panel.active {
-    background-color: #fffaf0; /* Светлый кремовый */
-    border-color: #e6cba2; /* Бежевый контур */
-    transform: scale(1.03); /* Легкое увеличение блока */
-    box-shadow: 0 12px 30px rgba(184, 142, 85, 0.2);
+    background-color: #fffaf0; 
+    border-color: #f5deb3; /* Бежевый контур в тон неону */
+    transform: scale(1.03); 
+    box-shadow: 0 12px 30px rgba(245, 222, 179, 0.4);
 }
 
 /* Огромный контрастный иероглиф */
 .char-display {
     font-size: 75px;
     font-weight: 900;
-    color: #8b5a2b; /* Насыщенный коричневый */
+    color: #8b5a2b; 
     line-height: 1;
     text-shadow: 2px 2px 4px rgba(139, 90, 43, 0.2);
-    font-family: 'KaiTi', 'STKaiti', 'SimSun', serif; /* Красивый шрифт */
+    font-family: 'KaiTi', 'STKaiti', 'SimSun', serif; 
 }
 
 /* Текстовая часть (пиньинь и перевод) */
