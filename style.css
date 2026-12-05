@@ -25,33 +25,33 @@ body {
     width: 100%;
     border-radius: 20px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-    overflow: hidden;
+    /* overflow: hidden;  <-- Убрали, чтобы пальчик мог вылетать за края, если нужно */
 }
 
 .image-wrapper img {
     width: 100%;
     display: block;
+    border-radius: 20px;
 }
 
-/* Невидимые кнопки (только для курсора и клика) */
+/* Невидимые кнопки (только для нажатия) */
 .hotspot {
     position: absolute;
-    width: 110px;  
+    width: 110px;  /* Большая зона нажатия */
     height: 110px; 
-    background-color: transparent; /* Абсолютно прозрачный */
-    border: none; /* Никаких рамок */
+    background-color: rgba(255, 255, 255, 0); /* Полностью прозрачные */
+    border: none; 
     border-radius: 50%;
-    cursor: pointer; /* Пальчик-указка для мыши */
-    transform: translate(-50%, -50%);
-    z-index: 10;
-    -webkit-tap-highlight-color: transparent; /* Убирает синюю/серую вспышку при тапе на iPhone/Android */
-    outline: none; /* Убирает рамку фокуса при клике */
+    cursor: pointer; 
+    z-index: 999; /* На самом верхнем слое */
+    
+    /* Позиционирование */
+    margin-top: -55px;
+    margin-left: -55px;
+    
+    -webkit-tap-highlight-color: transparent; 
+    outline: none;
 }
-
-/* 
-   Мы полностью удалили блок .hotspot:active, 
-   поэтому при нажатии НЕ будет никакого свечения или цвета.
-*/
 
 /* Нижняя панель */
 .info-panel {
@@ -71,7 +71,7 @@ body {
     border: 2px solid transparent;
 }
 
-/* Подсветка нижней панели при клике */
+/* Подсветка панели при клике */
 .info-panel.active {
     background-color: #fffaf0; 
     border-color: #e6cba2; 
@@ -108,4 +108,29 @@ body {
     font-size: 16px;
     color: #666;
     font-weight: 500;
+}
+
+/* --- АНИМАЦИЯ СМАЙЛИКА-ПАЛЬЧИКА 👆 --- */
+.tap-emoji {
+    position: fixed;
+    font-size: 50px; /* Размер пальчика */
+    pointer-events: none; /* Чтобы не мешал нажимать дальше */
+    transform: translate(-50%, -100%) scale(0.5); /* Центрируем */
+    animation: pointerAnimation 0.6s ease-out forwards;
+    z-index: 9999; /* Поверх всего */
+}
+
+@keyframes pointerAnimation {
+    0% {
+        transform: translate(-50%, -100%) scale(0.5);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(-50%, -120%) scale(1.2); /* Поднимается вверх */
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -150%) scale(1.5);
+        opacity: 0; /* Плавно исчезает */
+    }
 }
