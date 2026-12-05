@@ -6,7 +6,7 @@ body {
     align-items: center;
     min-height: 100vh;
     margin: 0;
-    padding: 10px; /* Отступы для телефонов */
+    padding: 10px;
     box-sizing: border-box;
 }
 
@@ -16,9 +16,10 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px; /* Расстояние между картинкой и панелью */
+    gap: 20px;
 }
 
+/* Обертка для картинки */
 .image-wrapper {
     position: relative;
     width: 100%;
@@ -32,12 +33,12 @@ body {
     display: block;
 }
 
-/* Невидимые кнопки */
+/* Невидимые кнопки поверх картинки (УВЕЛИЧЕНЫ ДО 110px) */
 .hotspot {
     position: absolute;
-    width: 70px;
-    height: 70px;
-    background-color: rgba(255, 0, 0, 0); /* Прозрачный */
+    width: 110px;  /* Большая зона нажатия */
+    height: 110px; /* Большая зона нажатия */
+    background-color: rgba(255, 0, 0, 0); /* Прозрачный фон */
     border: none;
     border-radius: 50%;
     cursor: pointer;
@@ -46,13 +47,13 @@ body {
     z-index: 10;
 }
 
-/* Эффект при клике на карточку (легкое свечение) */
+/* Эффект при нажатии на саму карточку (вспышка) */
 .hotspot:active {
     background-color: rgba(255, 215, 0, 0.3); /* Золотистый отблеск */
     box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
 }
 
-/* --- НОВАЯ ПАНЕЛЬ --- */
+/* Нижняя панель */
 .info-panel {
     width: 100%;
     background-color: #fff;
@@ -62,33 +63,33 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 20px;
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Плавная пружинистая анимация */
+    gap: 25px;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     transform: translateY(0);
     opacity: 1;
     box-sizing: border-box;
     border: 2px solid transparent;
 }
 
-/* Подсветка панели при выборе */
+/* Подсветка панели при клике */
 .info-panel.active {
-    background-color: #fffaf0; /* Очень светлый кремовый */
-    border-color: #e6cba2; /* Приятный бежевый контур */
+    background-color: #fffaf0; /* Светлый кремовый */
+    border-color: #e6cba2; /* Бежевый контур */
     transform: scale(1.03); /* Легкое увеличение блока */
     box-shadow: 0 12px 30px rgba(184, 142, 85, 0.2);
 }
 
 /* Огромный контрастный иероглиф */
 .char-display {
-    font-size: 70px; /* Очень крупно */
+    font-size: 75px;
     font-weight: 900;
-    color: #8b5a2b; /* Насыщенный коричневый (контрастный к пастели) */
+    color: #8b5a2b; /* Насыщенный коричневый */
     line-height: 1;
-    text-shadow: 2px 2px 4px rgba(139, 90, 43, 0.2); /* Легкая тень */
-    font-family: 'KaiTi', 'STKaiti', serif; /* Красивый шрифт с засечками, если есть */
+    text-shadow: 2px 2px 4px rgba(139, 90, 43, 0.2);
+    font-family: 'KaiTi', 'STKaiti', 'SimSun', serif; /* Красивый шрифт */
 }
 
-/* Блок с текстом (пиньинь и перевод) */
+/* Текстовая часть (пиньинь и перевод) */
 .text-display {
     display: flex;
     flex-direction: column;
@@ -97,10 +98,10 @@ body {
 }
 
 #displayPy {
-    font-size: 22px;
+    font-size: 24px;
     font-weight: bold;
     color: #333;
-    margin-bottom: 4px;
+    margin-bottom: 5px;
 }
 
 #displayMeaning {
