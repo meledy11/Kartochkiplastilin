@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивная карта иероглифов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Обертка для картинки, чтобы позиционировать кнопки поверх нее -->
+        <div class="image-wrapper">
+            <!-- ВАША КАРТИНКА. Замените map.jpg на ваше имя файла -->
+            <img src="map.jpg" alt="Карта иероглифов" usemap="#image-map">
+
+            <!-- Кликабельные зоны (кнопки) поверх картинки -->
+            <!-- Вам нужно будет настроить их координаты (top и left) под вашу картинку -->
+            <button class="hotspot" style="top: 20%; left: 45%;" data-word="心" data-meaning="Сердце (xīn)">心</button>
+            <button class="hotspot" style="top: 10%; left: 20%;" data-word="想" data-meaning="Думать (xiǎng)">想</button>
+            <button class="hotspot" style="top: 10%; left: 70%;" data-word="思" data-meaning="Размышлять (sī)">思</button>
+            <!-- Добавьте остальные кнопки по аналогии -->
+        </div>
+
+        <!-- Нижняя панель, которая будет подсвечиваться -->
+        <div class="info-panel" id="infoPanel">
+            <span id="displayWord">Нажмите на иероглиф на картинке</span>
+            <span id="displayMeaning"></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
