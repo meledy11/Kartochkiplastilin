@@ -8,15 +8,13 @@ body {
     margin: 0;
     padding: 10px;
     box-sizing: border-box;
+    overflow-x: hidden;
 }
 
 .container {
     width: 100%;
     max-width: 500px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
+    position: relative; /* Панель будет позиционироваться относительно этого блока */
 }
 
 /* Обертка для картинки */
@@ -25,7 +23,6 @@ body {
     width: 100%;
     border-radius: 20px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-    /* overflow: hidden;  <-- Убрали, чтобы пальчик мог вылетать за края, если нужно */
 }
 
 .image-wrapper img {
@@ -34,49 +31,50 @@ body {
     border-radius: 20px;
 }
 
-/* Невидимые кнопки (только для нажатия) */
+/* Невидимые кнопки */
 .hotspot {
     position: absolute;
-    width: 110px;  /* Большая зона нажатия */
+    width: 110px;  
     height: 110px; 
-    background-color: rgba(255, 255, 255, 0); /* Полностью прозрачные */
+    background-color: rgba(255, 255, 255, 0); 
     border: none; 
     border-radius: 50%;
     cursor: pointer; 
-    z-index: 999; /* На самом верхнем слое */
-    
-    /* Позиционирование */
+    z-index: 999; 
     margin-top: -55px;
     margin-left: -55px;
-    
     -webkit-tap-highlight-color: transparent; 
     outline: none;
 }
 
-/* Нижняя панель */
+/* ПАНЕЛЬ НАЛОЖЕНА НА КАРТИНКУ */
 .info-panel {
-    width: 100%;
-    background-color: #fff;
+    position: absolute;
+    bottom: 2%; /* Высота от нижнего края картинки. Если нужно выше - увеличивайте % */
+    left: 50%;
+    transform: translateX(-50%); /* Центрируем */
+    
+    width: 85%; 
+    background-color: rgba(255, 255, 255, 0.95); /* Почти непрозрачный белый */
     border-radius: 20px;
     padding: 15px 25px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 25px;
     transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    transform: translateY(0);
-    opacity: 1;
     box-sizing: border-box;
     border: 2px solid transparent;
+    z-index: 1000;
 }
 
-/* Подсветка панели при клике */
+/* Подсветка панели */
 .info-panel.active {
     background-color: #fffaf0; 
     border-color: #e6cba2; 
-    transform: scale(1.03); 
-    box-shadow: 0 12px 30px rgba(184, 142, 85, 0.2);
+    transform: translateX(-50%) scale(1.05); /* Увеличиваем, сохраняя центрирование */
+    box-shadow: 0 12px 30px rgba(184, 142, 85, 0.3);
 }
 
 /* Огромный контрастный иероглиф */
@@ -89,7 +87,7 @@ body {
     font-family: 'KaiTi', 'STKaiti', 'SimSun', serif; 
 }
 
-/* Текстовая часть (пиньинь и перевод) */
+/* Текстовая часть */
 .text-display {
     display: flex;
     flex-direction: column;
@@ -113,24 +111,15 @@ body {
 /* --- АНИМАЦИЯ СМАЙЛИКА-ПАЛЬЧИКА 👆 --- */
 .tap-emoji {
     position: fixed;
-    font-size: 50px; /* Размер пальчика */
-    pointer-events: none; /* Чтобы не мешал нажимать дальше */
-    transform: translate(-50%, -100%) scale(0.5); /* Центрируем */
+    font-size: 50px; 
+    pointer-events: none; 
+    transform: translate(-50%, -100%) scale(0.5); 
     animation: pointerAnimation 0.6s ease-out forwards;
-    z-index: 9999; /* Поверх всего */
+    z-index: 9999; 
 }
 
 @keyframes pointerAnimation {
-    0% {
-        transform: translate(-50%, -100%) scale(0.5);
-        opacity: 1;
-    }
-    50% {
-        transform: translate(-50%, -120%) scale(1.2); /* Поднимается вверх */
-        opacity: 1;
-    }
-    100% {
-        transform: translate(-50%, -150%) scale(1.5);
-        opacity: 0; /* Плавно исчезает */
-    }
+    0% { transform: translate(-50%, -100%) scale(0.5); opacity: 1; }
+    50% { transform: translate(-50%, -120%) scale(1.2); opacity: 1; }
+    100% { transform: translate(-50%, -150%) scale(1.5); opacity: 0; }
 }
