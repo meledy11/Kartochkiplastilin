@@ -3,51 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Интерактивная карта иероглифов</title>
+    <title>Интерактивная карта: Ключ Вода (水)</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="container">
         <div class="image-wrapper">
-            <img src="Map.jpeg" alt="Карта иероглифов">
+            <!-- НЕ ЗАБУДЬТЕ ПОМЕНЯТЬ ИМЯ ФАЙЛА КАРТИНКИ! -->
+            <img src="WaterMap.jpeg" alt="Карта ключа Вода">
 
-            <!-- КНОПКИ (оставляем как были, но без лишнего текста в атрибутах, если хотим) -->
-            <!-- Для удобства я оставил data-атрибуты, чтобы скрипт знал, что показывать -->
-            
-            <!-- Центр (心) -->
+            <!-- ЦЕНТР (水) -->
             <button class="hotspot" style="top: 51%; left: 50%; width: 120px; height: 120px;" 
-                    data-char="心" data-py="xīn" data-meaning="Сердце — основа чувств"></button>
-            <!-- Верхняя (想) -->
+                    data-char="水" data-py="shuǐ" data-meaning="Вода"></button>
+            
+            <!-- Верх (河) -->
             <button class="hotspot" style="top: 23%; left: 50%;" 
-                    data-char="想" data-py="xiǎng" data-meaning="Думать, скучать"></button>
-            <!-- Верхняя левая (忍) -->
+                    data-char="河" data-py="hé" data-meaning="Река"></button>
+            
+            <!-- Верх-лево (海) -->
             <button class="hotspot" style="top: 27%; left: 22%;" 
-                    data-char="忍" data-py="rěn" data-meaning="Терпеть, сдерживаться"></button>
-            <!-- Верхняя правая (思) -->
+                    data-char="海" data-py="hǎi" data-meaning="Море"></button>
+            
+            <!-- Верх-право (洗) -->
             <button class="hotspot" style="top: 28%; left: 78%;" 
-                    data-char="思" data-py="sī" data-meaning="Размышлять, обдумывать"></button>
-            <!-- Средняя левая (忘) -->
+                    data-char="洗" data-py="xǐ" data-meaning="Мыть, стирать"></button>
+            
+            <!-- Средне-лево (游) -->
             <button class="hotspot" style="top: 51%; left: 18%;" 
-                    data-char="忘" data-py="wàng" data-meaning="Забывать"></button>
-            <!-- Средняя правая (念) -->
+                    data-char="游" data-py="yóu" data-meaning="Плавать"></button>
+            
+            <!-- Средне-право (汁) -->
             <button class="hotspot" style="top: 51%; left: 82%;" 
-                    data-char="念" data-py="niàn" data-meaning="Скучать, тосковать"></button>
-            <!-- Нижняя левая (恋) -->
+                    data-char="汁" data-py="zhī" data-meaning="Сок"></button>
+            
+            <!-- Низ-лево (泪) -->
             <button class="hotspot" style="top: 72%; left: 23%;" 
-                    data-char="恋" data-py="liàn" data-meaning="Влюбляться"></button>
-            <!-- Нижняя центральная (感) -->
+                    data-char="泪" data-py="lèi" data-meaning="Слезы"></button>
+            
+            <!-- Низ-центр (冰) -->
             <button class="hotspot" style="top: 78%; left: 50%;" 
-                    data-char="感" data-py="gǎn" data-meaning="Чувство, ощущение"></button>
-            <!-- Нижняя правая (意) -->
+                    data-char="冰" data-py="bīng" data-meaning="Лед"></button>
+            
+            <!-- Низ-право (泉) -->
             <button class="hotspot" style="top: 70%; left: 78%;" 
-                    data-char="意" data-py="yì" data-meaning="Смысл, значение"></button>
-
+                    data-char="泉" data-py="quán" data-meaning="Источник, родник"></button>
         </div>
 
-        <!-- НОВАЯ НИЖНЯЯ ПАНЕЛЬ -->
+        <!-- Нижняя панель -->
         <div class="info-panel" id="infoPanel">
-            <div class="char-display" id="displayChar">心</div>
+            <div class="char-display" id="displayChar">水</div>
             <div class="text-display">
                 <span id="displayPy">Нажмите на карточку</span>
                 <span id="displayMeaning"></span>
