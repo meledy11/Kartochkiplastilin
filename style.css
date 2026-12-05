@@ -33,28 +33,25 @@ body {
     display: block;
 }
 
-/* Невидимые кнопки поверх картинки */
+/* Невидимые кнопки (только для курсора и клика) */
 .hotspot {
     position: absolute;
-    width: 110px;  /* Большая зона нажатия */
-    height: 110px;
-    background-color: rgba(255, 255, 255, 0); /* По умолчанию полностью прозрачные */
-    border: 2px solid transparent; /* Прозрачная рамка */
+    width: 110px;  
+    height: 110px; 
+    background-color: transparent; /* Абсолютно прозрачный */
+    border: none; /* Никаких рамок */
     border-radius: 50%;
-    cursor: pointer;
+    cursor: pointer; /* Пальчик-указка для мыши */
     transform: translate(-50%, -50%);
     z-index: 10;
-    /* Убираем плавность для мгновенного отклика */
+    -webkit-tap-highlight-color: transparent; /* Убирает синюю/серую вспышку при тапе на iPhone/Android */
+    outline: none; /* Убирает рамку фокуса при клике */
 }
 
-/* ЭФФЕКТ НЕОНОВОГО БЕЖЕВОГО СВЕЧЕНИЯ ПРИ НАЖАТИИ */
-.hotspot:active {
-    background-color: rgba(245, 222, 179, 0.4); /* Полупрозрачный беж */
-    box-shadow: 0 0 25px 8px rgba(245, 222, 179, 0.8), /* Внешнее неоновое свечение */
-                inset 0 0 15px rgba(255, 255, 255, 0.9); /* Внутреннее свечение */
-    border: 2px solid rgba(255, 235, 205, 1); /* Яркая неоновая рамка */
-    transition: all 0.1s ease-out; /* Очень быстрое появление/исчезновение */
-}
+/* 
+   Мы полностью удалили блок .hotspot:active, 
+   поэтому при нажатии НЕ будет никакого свечения или цвета.
+*/
 
 /* Нижняя панель */
 .info-panel {
@@ -74,12 +71,12 @@ body {
     border: 2px solid transparent;
 }
 
-/* Подсветка панели при клике (тоже в бежевых тонах) */
+/* Подсветка нижней панели при клике */
 .info-panel.active {
     background-color: #fffaf0; 
-    border-color: #f5deb3; /* Бежевый контур в тон неону */
+    border-color: #e6cba2; 
     transform: scale(1.03); 
-    box-shadow: 0 12px 30px rgba(245, 222, 179, 0.4);
+    box-shadow: 0 12px 30px rgba(184, 142, 85, 0.2);
 }
 
 /* Огромный контрастный иероглиф */
