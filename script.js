@@ -7,23 +7,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     hotspots.forEach(hotspot => {
         hotspot.addEventListener('click', (e) => {
+            // Данные из HTML
             const char = hotspot.getAttribute('data-char');
             const py = hotspot.getAttribute('data-py');
             const meaning = hotspot.getAttribute('data-meaning');
 
-            // Обновляем нижнюю панель
+            // Обновляем панель
             displayChar.textContent = char;
             displayPy.textContent = py;
             displayMeaning.textContent = meaning;
 
-            // Анимация нижней панели
+            // Анимация панели
             infoPanel.classList.add('active');
             clearTimeout(window.panelTimeout);
             window.panelTimeout = setTimeout(() => {
                 infoPanel.classList.remove('active');
             }, 2000);
 
-            // Вызов функции появления пальчика 👆
+            // Показываем пальчик 👆
             showPointer(e);
         });
     });
@@ -31,9 +32,9 @@ document.addEventListener('DOMContentLoaded', () => {
     function showPointer(e) {
         const emoji = document.createElement('div');
         emoji.classList.add('tap-emoji');
-        emoji.textContent = '👆'; // Сам смайлик
+        emoji.textContent = '👆';
 
-        // Получаем координаты касания/клика
+        // Координаты касания/клика
         let x, y;
         if (e.touches && e.touches.length > 0) {
             x = e.touches[0].clientX;
@@ -43,13 +44,12 @@ document.addEventListener('DOMContentLoaded', () => {
             y = e.clientY;
         }
 
-        // Ставим эмодзи ровно туда, куда нажали
         emoji.style.left = x + 'px';
         emoji.style.top = y + 'px';
 
         document.body.appendChild(emoji);
 
-        // Удаляем эмодзи через 0.6 секунды (когда закончится анимация)
+        // Удаляем через 0.6 сек
         setTimeout(() => {
             emoji.remove();
         }, 600);
