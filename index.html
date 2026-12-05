@@ -3,26 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Интерактивнаяя карта иероглифов</title>
+    <title>Интерактивная карта иероглифов</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="container">
-        <!-- Обертка для картинки, чтобы позиционировать кнопки поверх нее -->
         <div class="image-wrapper">
-            <!-- ВАША КАРТИНКА. Замените map.jpg на ваше имя файла -->
-            <img src="Map.jpeg" alt="Карта иероглифов" usemap="#image-map">
+            <!-- ВАША КАРТИНКА -->
+            <img src="Map.jpeg" alt="Карта иероглифов">
 
-            <!-- Кликабельные зоны (кнопки) поверх картинки -->
-            <!-- Вам нужно будет настроить их координаты (top и left) под вашу картинку -->
-            <button class="hotspot" style="top: 20%; left: 45%;" data-word="心" data-meaning="Сердце (xīn)">心</button>
-            <button class="hotspot" style="top: 10%; left: 20%;" data-word="想" data-meaning="Думать (xiǎng)">想</button>
-            <button class="hotspot" style="top: 10%; left: 70%;" data-word="思" data-meaning="Размышлять (sī)">思</button>
-            <!-- Добавьте остальные кнопки по аналогии -->
+            <!-- КНОПКИ ДЛЯ КАЖДОЙ КАРТОЧКИ -->
+            
+            <!-- Центр (心) -->
+            <button class="hotspot" style="top: 51%; left: 50%; width: 120px; height: 120px;" 
+                    data-word="心 (xīn)" data-meaning="Сердце — основа чувств и мыслей"></button>
+            
+            <!-- Верхняя (想) -->
+            <button class="hotspot" style="top: 23%; left: 50%;" 
+                    data-word="想 (xiǎng)" data-meaning="Думать, скучать"></button>
+            
+            <!-- Верхняя левая (忍) -->
+            <button class="hotspot" style="top: 27%; left: 22%;" 
+                    data-word="忍 (rěn)" data-meaning="Терпеть, сдерживаться"></button>
+            
+            <!-- Верхняя правая (思) -->
+            <button class="hotspot" style="top: 28%; left: 78%;" 
+                    data-word="思 (sī)" data-meaning="Размышлять, обдумывать"></button>
+            
+            <!-- Средняя левая (忘) -->
+            <button class="hotspot" style="top: 51%; left: 18%;" 
+                    data-word="忘 (wàng)" data-meaning="Забывать"></button>
+            
+            <!-- Средняя правая (念) -->
+            <button class="hotspot" style="top: 51%; left: 82%;" 
+                    data-word="念 (niàn)" data-meaning="Скучать, тосковать"></button>
+            
+            <!-- Нижняя левая (恋) -->
+            <button class="hotspot" style="top: 72%; left: 23%;" 
+                    data-word="恋 (liàn)" data-meaning="Влюбляться"></button>
+            
+            <!-- Нижняя центральная (感) -->
+            <button class="hotspot" style="top: 78%; left: 50%;" 
+                    data-word="感 (gǎn)" data-meaning="Чувство, ощущение"></button>
+            
+            <!-- Нижняя правая (意) -->
+            <button class="hotspot" style="top: 70%; left: 78%;" 
+                    data-word="意 (yì)" data-meaning="Смысл, значение"></button>
+
         </div>
 
-        <!-- Нижняя панель, которая будет подсвечиваться -->
+        <!-- Нижняя панель -->
         <div class="info-panel" id="infoPanel">
             <span id="displayWord">Нажмите на иероглиф на картинке</span>
             <span id="displayMeaning"></span>
