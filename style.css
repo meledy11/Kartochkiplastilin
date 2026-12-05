@@ -1,6 +1,6 @@
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f9f6f0; /* Пастельный фон под стать картинке */
+    background-color: #f9f6f0; /* Пастельный фон */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -10,7 +10,7 @@ body {
 
 .container {
     width: 90%;
-    max-width: 600px;
+    max-width: 600px; /* Ограничиваем ширину для телефонов */
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -23,31 +23,40 @@ body {
     border-radius: 20px;
     overflow: hidden;
     box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    /* Добавляем flex, чтобы картинка не вылезала */
+    display: flex; 
+    justify-content: center;
 }
 
 .image-wrapper img {
     width: 100%;
+    height: auto;
     display: block;
+    max-width: 100%;
 }
 
-/* Невидимые кликабельные зоны */
+/* НЕВИДИМЫЕ КЛИКАБЕЛЬНЫЕ ЗОНЫ (ВРЕМЕННО КРАСНЫЕ) */
 .hotspot {
     position: absolute;
-    width: 60px; /* Размер кликабельной зоны */
+    width: 60px; 
     height: 60px;
-    background-color: rgba(255, 255, 255, 0); /* Прозрачный фон */
-    border: 2px solid transparent;
-    border-radius: 50%;
+    
+    /* ВРЕМЕННЫЕ СТИЛИ ДЛЯ ОТЛАДКИ: */
+    background-color: rgba(255, 0, 0, 0.5); /* Полупрозрачный красный */
+    border: 2px solid red; /* Красная рамка */
+    
+    border-radius: 50%; /* Делаем круглыми */
     cursor: pointer;
-    transform: translate(-50%, -50%); /* Центрируем кнопку по координатам */
+    transform: translate(-50%, -50%); /* Центрируем по координатам top/left */
     transition: all 0.3s ease;
-    font-size: 0; /* Скрываем текст внутри кнопки, если он не нужен */
+    font-size: 0; /* Скрываем текст внутри кнопки */
+    z-index: 10; /* ПОДНИМАЕМ ПОВЕРХ КАРТИНКИ */
 }
 
-/* Эффект при наведении (чтобы вы видели, куда нажимать при настройке) */
+/* Эффект при наведении (чтобы точно видеть, куда нажимаешь) */
 .hotspot:hover {
-    background-color: rgba(255, 215, 0, 0.3); /* Легкий желтый отблеск */
-    border: 2px solid #ffd700;
+    background-color: rgba(255, 0, 0, 0.8); /* Становится ярче при наведении */
+    transform: translate(-50%, -50%) scale(1.1); /* Чуть увеличивается */
 }
 
 /* Нижняя панель */
@@ -59,6 +68,7 @@ body {
     box-shadow: 0 4px 15px rgba(0,0,0,0.05);
     text-align: center;
     width: 100%;
+    box-sizing: border-box; /* Чтобы padding не увеличивал ширину */
     transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
