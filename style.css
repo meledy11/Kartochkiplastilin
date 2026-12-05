@@ -1,6 +1,6 @@
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f9f6f0; /* Пастельный фон */
+    background-color: #f9f6f0;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -10,7 +10,7 @@ body {
 
 .container {
     width: 90%;
-    max-width: 600px; /* Ограничиваемы ширину для телефонов */
+    max-width: 600px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -18,12 +18,11 @@ body {
 
 /* Контейнер для картинки */
 .image-wrapper {
-    position: relative; /* Важно! Чтобы кнопки позиционировались относительно картинки */
+    position: relative;
     width: 100%;
     border-radius: 20px;
     overflow: hidden;
     box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    /* Добавляем flex, чтобы картинка не вылезала */
     display: flex; 
     justify-content: center;
 }
@@ -35,28 +34,23 @@ body {
     max-width: 100%;
 }
 
-/* НЕВИДИМЫЕ КЛИКАБЕЛЬНЫЕ ЗОНЫ (ВРЕМЕННО КРАСНЫЕ) */
+/* НЕВИДИМЫЕ КНОПКИ (теперь прозрачные) */
 .hotspot {
     position: absolute;
-    width: 60px; 
-    height: 60px;
-    
-    /* ВРЕМЕННЫЕ СТИЛИ ДЛЯ ОТЛАДКИ: */
-    background-color: rgba(255, 0, 0, 0.5); /* Полупрозрачный красный */
-    border: 2px solid red; /* Красная рамка */
-    
-    border-radius: 50%; /* Делаем круглыми */
+    width: 70px; /* Размер зоны нажатия (чуть больше самого кружка) */
+    height: 70px;
+    background-color: rgba(255, 255, 255, 0); /* Прозрачный фон */
+    border: none;
+    border-radius: 50%;
     cursor: pointer;
-    transform: translate(-50%, -50%); /* Центрируем по координатам top/left */
-    transition: all 0.3s ease;
-    font-size: 0; /* Скрываем текст внутри кнопки */
-    z-index: 10; /* ПОДНИМАЕМ ПОВЕРХ КАРТИНКИ */
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease; /* Плавная анимация */
+    z-index: 10; 
 }
 
-/* Эффект при наведении (чтобы точно видеть, куда нажимаешь) */
-.hotspot:hover {
-    background-color: rgba(255, 0, 0, 0.8); /* Становится ярче при наведении */
-    transform: translate(-50%, -50%) scale(1.1); /* Чуть увеличивается */
+/* Эффект при нажатии: кнопка увеличивается, создавая 3D-выдвижение */
+.hotspot:active {
+    transform: translate(-50%, -50%) scale(1.15); /* Увеличение на 15% */
 }
 
 /* Нижняя панель */
@@ -68,14 +62,14 @@ body {
     box-shadow: 0 4px 15px rgba(0,0,0,0.05);
     text-align: center;
     width: 100%;
-    box-sizing: border-box; /* Чтобы padding не увеличивал ширину */
+    box-sizing: border-box;
     transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
-/* Класс, который добавляется при клике (подсветка) */
+/* Класс для подсветки панели при клике */
 .info-panel.active {
     background-color: #ffeaa7; /* Желтая подсветка */
-    transform: scale(1.02); /* Легкое увеличение */
+    transform: scale(1.02);
 }
 
 #displayWord {
