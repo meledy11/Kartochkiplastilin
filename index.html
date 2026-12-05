@@ -2,55 +2,57 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Интерактивнаяя карта: Ключ Вода (水)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Интерактивная карта: Вода</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="container">
         <div class="image-wrapper">
-            <!-- НЕ ЗАБУДЬТЕ ПОМЕНЯТЬ ИМЯ ФАЙЛА КАРТИНКИ! -->
-            <img src="WaterMap.jpeg" alt="Карта ключа Вода">
+            <!-- Убедитесь, что имя файла совпадает с тем, что на GitHub -->
+            <img src="Map.jpeg" alt="Карта иероглифов">
 
-            <!-- ЦЕНТР (水) -->
-            <button class="hotspot" style="top: 51%; left: 50%; width: 120px; height: 120px;" 
+            <!-- Кнопки (координаты подстроены под картинку с водой) -->
+            
+            <!-- Центр (水) -->
+            <button class="hotspot" style="top: 51%; left: 50%; width: 140px; height: 140px;" 
                     data-char="水" data-py="shuǐ" data-meaning="Вода"></button>
             
             <!-- Верх (河) -->
             <button class="hotspot" style="top: 23%; left: 50%;" 
                     data-char="河" data-py="hé" data-meaning="Река"></button>
             
-            <!-- Верх-лево (海) -->
-            <button class="hotspot" style="top: 27%; left: 22%;" 
+            <!-- Верх-лево (泉) -->
+            <button class="hotspot" style="top: 29%; left: 24%;" 
+                    data-char="泉" data-py="quán" data-meaning="Источник"></button>
+            
+            <!-- Верх-право (海) -->
+            <button class="hotspot" style="top: 29%; left: 76%;" 
                     data-char="海" data-py="hǎi" data-meaning="Море"></button>
             
-            <!-- Верх-право (洗) -->
-            <button class="hotspot" style="top: 28%; left: 78%;" 
-                    data-char="洗" data-py="xǐ" data-meaning="Мыть, стирать"></button>
+            <!-- Средне-лево (冰) -->
+            <button class="hotspot" style="top: 45%; left: 18%;" 
+                    data-char="冰" data-py="bīng" data-meaning="Лёд"></button>
             
-            <!-- Средне-лево (游) -->
-            <button class="hotspot" style="top: 51%; left: 18%;" 
-                    data-char="游" data-py="yóu" data-meaning="Плавать"></button>
-            
-            <!-- Средне-право (汁) -->
-            <button class="hotspot" style="top: 51%; left: 82%;" 
-                    data-char="汁" data-py="zhī" data-meaning="Сок"></button>
+            <!-- Средне-право (洗) -->
+            <button class="hotspot" style="top: 45%; left: 82%;" 
+                    data-char="洗" data-py="xǐ" data-meaning="Мыть"></button>
             
             <!-- Низ-лево (泪) -->
-            <button class="hotspot" style="top: 72%; left: 23%;" 
-                    data-char="泪" data-py="lèi" data-meaning="Слезы"></button>
+            <button class="hotspot" style="top: 59%; left: 22%;" 
+                    data-char="泪" data-py="lèi" data-meaning="Слёзы"></button>
             
-            <!-- Низ-центр (冰) -->
-            <button class="hotspot" style="top: 78%; left: 50%;" 
-                    data-char="冰" data-py="bīng" data-meaning="Лед"></button>
+            <!-- Низ-право (游) -->
+            <button class="hotspot" style="top: 59%; left: 78%;" 
+                    data-char="游" data-py="yóu" data-meaning="Плавать"></button>
             
-            <!-- Низ-право (泉) -->
-            <button class="hotspot" style="top: 70%; left: 78%;" 
-                    data-char="泉" data-py="quán" data-meaning="Источник, родник"></button>
+            <!-- Низ-центр (汁) -->
+            <button class="hotspot" style="top: 68%; left: 50%;" 
+                    data-char="汁" data-py="zhī" data-meaning="Сок"></button>
         </div>
 
-        <!-- Нижняя панель -->
+        <!-- Панель наложена поверх картинки -->
         <div class="info-panel" id="infoPanel">
             <div class="char-display" id="displayChar">水</div>
             <div class="text-display">
