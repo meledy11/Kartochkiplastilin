@@ -10,7 +10,7 @@ body {
 
 .container {
     width: 90%;
-    max-width: 600px; /* Ограничиваем ширину для телефонов */
+    max-width: 600px; /* Ограничиваемы ширину для телефонов */
     display: flex;
     flex-direction: column;
     align-items: center;
