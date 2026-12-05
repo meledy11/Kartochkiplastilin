@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 infoPanel.classList.remove('active');
             }, 2000);
 
-            // Показываем пальчик 👆
+            // Показываем пальчик 👉
             showPointer(e);
         });
     });
@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function showPointer(e) {
         const emoji = document.createElement('div');
         emoji.classList.add('tap-emoji');
-        emoji.textContent = '👆';
+        emoji.textContent = '👉';
 
         // Координаты касания/клика
         let x, y;
