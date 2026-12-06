@@ -3,54 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Карта: Вода (水)</title>
+    <title>Карта: Сердце (心)</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="container">
         <div class="image-wrapper">
-            <img src="WaterMap.jpeg" alt="Карта иероглифов Вода">
+            <!-- ВАША КАРТИНКА С СЕРДЦЕМ -->
+            <img src="HeartMap.jpeg" alt="Карта иероглифов Сердце">
             
-            <!-- Центр (水) -->
-            <button class="hotspot" style="top: 51%; left: 50%; width: 140px; height: 140px;" 
-                    data-char="水" data-py="shuǐ" data-meaning="Вода" data-words="水杯 (shuǐ bēi - стакан воды), 喝水 (hē shuǐ - пить воду)"></button>
+            <!-- Центр (心) -->
+            <button class="hotspot" style="top: 50%; left: 50%; width: 140px; height: 140px;" 
+                    data-char="心" data-py="xīn" data-meaning="Сердце" data-words="心情 (xīn qíng - настроение), 开心 (kāi xīn - радостный)"></button>
             
-            <!-- Верх (河) -->
+            <!-- Верх (想) -->
             <button class="hotspot" style="top: 23%; left: 50%;" 
-                    data-char="河" data-py="hé" data-meaning="Река" data-words="河水 (hé shuǐ - речная вода), 黄河 (huáng hé - река Хуанхэ)"></button>
+                    data-char="想" data-py="xiǎng" data-meaning="Думать" data-words="思想 (sī xiǎng - мысль), 理想 (lǐ xiǎng - идеал)"></button>
             
-            <!-- Верх-лево (泉) -->
+            <!-- Верх-лево (忍) -->
             <button class="hotspot" style="top: 29%; left: 24%;" 
-                    data-char="泉" data-py="quán" data-meaning="Источник" data-words="泉水 (quán shuǐ - родниковая вода), 温泉 (wēn quán - горячий источник)"></button>
+                    data-char="忍" data-py="rěn" data-meaning="Терпеть" data-words="忍耐 (rěn nài - терпение), 忍不住 (rěn bù zhù - не сдержаться)"></button>
             
-            <!-- Верх-право (海) -->
+            <!-- Верх-право (思) -->
             <button class="hotspot" style="top: 29%; left: 76%;" 
-                    data-char="海" data-py="hǎi" data-meaning="Море" data-words="大海 (dà hǎi - океан/море), 海边 (hǎi biān - берег моря)"></button>
+                    data-char="思" data-py="sī" data-meaning="Размышлять" data-words="思考 (sī kǎo - размышлять), 意思 (yì si - смысл)"></button>
             
-            <!-- Средне-лево (冰) -->
+            <!-- Средне-лево (忘) -->
             <button class="hotspot" style="top: 45%; left: 18%;" 
-                    data-char="冰" data-py="bīng" data-meaning="Лёд" data-words="冰块 (bīng kuài - кубик льда), 冰箱 (bīng xiāng - холодильник)"></button>
+                    data-char="忘" data-py="wàng" data-meaning="Забывать" data-words="忘记 (wàng jì - забыть), 难忘 (nán wàng - незабываемый)"></button>
             
-            <!-- Средне-право (洗) -->
+            <!-- Средне-право (念) -->
             <button class="hotspot" style="top: 45%; left: 82%;" 
-                    data-char="洗" data-py="xǐ" data-meaning="Мыть" data-words="洗手 (xǐ shǒu - мыть руки), 洗澡 (xǐ zǎo - принимать ванну)"></button>
+                    data-char="念" data-py="niàn" data-meaning="Скучать" data-words="想念 (xiǎng niàn - скучать), 纪念 (jì niàn - память/сувенир)"></button>
             
-            <!-- Низ-лево (泪) -->
+            <!-- Низ-лево (恋) -->
             <button class="hotspot" style="top: 59%; left: 22%;" 
-                    data-char="泪" data-py="lèi" data-meaning="Слёзы" data-words="眼泪 (yǎn lèi - слёзы), 流泪 (liú lèi - плакать)"></button>
+                    data-char="恋" data-py="liàn" data-meaning="Влюбляться" data-words="恋爱 (liàn ài - любовь), 初恋 (chū liàn - первая любовь)"></button>
             
-            <!-- Низ-право (游) -->
+            <!-- Низ-право (意) -->
             <button class="hotspot" style="top: 59%; left: 78%;" 
-                    data-char="游" data-py="yóu" data-meaning="Плавать" data-words="游泳 (yóu yǒng - плавание), 旅游 (lǚ yóu - путешествие)"></button>
+                    data-char="意" data-py="yì" data-meaning="Смысл" data-words="意思 (yì si - значение), 意见 (yì jiàn - мнение)"></button>
             
-            <!-- Низ-центр (汁) -->
-            <button class="hotspot" style="top: 68%; left: 50%;" 
-                    data-char="汁" data-py="zhī" data-meaning="Сок" data-words="果汁 (guǒ zhī - фруктовый сок), 橙汁 (chéng zhī - апельсиновый сок)"></button>
+            <!-- Низ-центр (感) -->
+            <button class="hotspot" style="top: 72%; left: 50%;" 
+                    data-char="感" data-py="gǎn" data-meaning="Чувство" data-words="感觉 (gǎn jué - ощущение), 感谢 (gǎn xiè - благодарить)"></button>
         </div>
 
         <div class="info-panel" id="infoPanel">
-            <div class="char-display" id="displayChar">水</div>
+            <div class="char-display" id="displayChar">心</div>
             <div class="text-display">
                 <span id="displayPy">Нажмите на карточку</span>
                 <span id="displayMeaning"></span>
