@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function showPointer(e) {
         const emoji = document.createElement('div');
         emoji.classList.add('tap-emoji');
-        emoji.textContent = '👆';
+        emoji.textContent = '👉';
 
         let x, y;
         if (e.touches && e.touches.length > 0) {
