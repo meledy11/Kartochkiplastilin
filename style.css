@@ -30,18 +30,24 @@ body {
     border-radius: 20px;
 }
 
-/* Невидимые кнопки */
+/* Невидимые кнопки (УВЕЛИЧЕНЫ ДО 140px) */
 .hotspot {
     position: absolute;
-    width: 100px;  
-    height: 100px; 
+    
+    /* Размер зоны нажатия */
+    width: 140px;   
+    height: 140px;  
+    
     background-color: rgba(255, 255, 255, 0); 
     border: none; 
     border-radius: 50%;
     cursor: pointer; 
     z-index: 999; 
-    margin-top: -50px;
-    margin-left: -50px;
+    
+    /* Центрирование кнопки (половина от ширины/высоты) */
+    margin-top: -70px; 
+    margin-left: -70px; 
+    
     -webkit-tap-highlight-color: transparent; 
     outline: none;
 }
@@ -49,19 +55,18 @@ body {
 /* --- ПАНЕЛЬ --- */
 .info-panel {
     position: absolute;
-    bottom: 1%; /* Опускаем в самый низ картинки */
+    bottom: 1%; /* Опускаем в самый низ */
     left: 50%;
     transform: translateX(-50%);
-    width: 94%; /* Делаем максимально широкой, чтобы тексту было где разгуляться */
+    width: 94%; /* Широкая, чтобы текст помещался */
     background-color: rgba(255, 255, 255, 0.96);
     border-radius: 16px;
-    /* Уменьшаем отступы сверху/снизу, чтобы панель была не такой высокой */
-    padding: 10px 15px; 
+    padding: 10px 15px; /* Компактные отступы */
     box-shadow: 0 10px 25px rgba(0,0,0,0.15);
     display: flex;
     align-items: center; 
     justify-content: flex-start; 
-    gap: 12px; /* Расстояние между иероглифом и текстом */
+    gap: 12px; 
     transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     box-sizing: border-box;
     border: 2px solid transparent;
@@ -75,9 +80,9 @@ body {
     box-shadow: 0 12px 30px rgba(184, 142, 85, 0.3);
 }
 
-/* Иероглиф (оставляем крупным) */
+/* Иероглиф */
 .char-display {
-    font-size: 55px; /* Оптимальный размер, чтобы не съедал место */
+    font-size: 55px; 
     font-weight: 900;
     color: #8b5a2b; 
     line-height: 1;
@@ -91,36 +96,36 @@ body {
     flex-direction: column;
     justify-content: center;
     text-align: left;
-    flex-grow: 1; /* Текст занимает всё оставшееся место */
-    overflow: hidden; /* Защита от вылезания */
+    flex-grow: 1; 
+    overflow: hidden; 
 }
 
-/* Пиньинь (крупный) */
+/* Пиньинь */
 #displayPy {
-    font-size: 20px; /* Оставили крупным */
+    font-size: 20px; 
     font-weight: bold;
     color: #333;
     margin-bottom: 0px;
     line-height: 1.2;
 }
 
-/* Перевод (крупный) */
+/* Перевод */
 #displayMeaning {
-    font-size: 16px; /* Оставили крупным */
+    font-size: 16px; 
     color: #555;
     font-weight: 600;
     margin-bottom: 2px;
     line-height: 1.2;
 }
 
-/* Слова-примеры (чуть меньше, но читабельные) */
+/* Слова-примеры */
 #displayWords {
     font-size: 13px; 
     color: #8b5a2b;
     line-height: 1.3; 
     font-style: italic;
-    word-wrap: break-word; /* Разрешаем перенос длинных слов на новую строку */
-    white-space: normal; /* Текст будет переноситься, а не обрезаться */
+    word-wrap: break-word; 
+    white-space: normal; 
 }
 
 /* --- АНИМАЦИЯ СМАЙЛИКА-ПАЛЬЧИКА 👆 --- */
