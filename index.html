@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Интерактивная карта: Птица (隹)</title>
+    <title>Интерактивная карта: Дом (尸)</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,48 +11,48 @@
     <div class="container">
         <div class="image-wrapper">
             <!-- ВАША КАРТИНКА -->
-            <img src="ZhuiMap.jpeg" alt="Карта иероглифов Птица">
+            <img src="ShiMap.jpeg" alt="Карта иероглифов Дом">
             
-            <!-- 1. Центр (隹) -->
+            <!-- 1. Центр (尸) -->
             <button class="hotspot" style="top: 50%; left: 50%; width: 140px; height: 140px;" 
-                    data-char="隹" data-py="zhuī" data-meaning="Короткохвостая птица (ключ)" data-words="隹字旁 (zhuī zì páng - ключ птицы)"></button>
+                    data-char="尸" data-py="shī" data-meaning="Дом, навес" data-words="尸字头 (shī zì tóu - ключ дома)"></button>
             
-            <!-- 2. Верхняя по центру (难) -->
+            <!-- 2. Верхняя по центру (屋) -->
             <button class="hotspot" style="top: 29%; left: 50%;" 
-                    data-char="难" data-py="nán" data-meaning="Трудный" data-words="困难 (kùn nán - трудность), 难题 (nán tí - сложная задача)"></button>
+                    data-char="屋" data-py="wū" data-meaning="Дом" data-words="屋子 (wū zi - комната), 房屋 (fáng wū - здание)"></button>
             
-            <!-- 3. Верхняя правая (雅) -->
+            <!-- 3. Верхняя правая (层) -->
             <button class="hotspot" style="top: 34%; left: 77%;" 
-                    data-char="雅" data-py="yǎ" data-meaning="Элегантный" data-words="优雅 (yōu yǎ - элегантный), 文雅 (wén yǎ - культурный)"></button>
+                    data-char="层" data-py="céng" data-meaning="Этаж" data-words="一层 (yī céng - первый этаж), 楼层 (lóu céng - этаж)"></button>
             
-            <!-- 4. Средняя правая (雄) -->
+            <!-- 4. Средняя правая (尺) -->
             <button class="hotspot" style="top: 50%; left: 82%;" 
-                    data-char="雄" data-py="xióng" data-meaning="Величественный" data-words="雄伟 (xióng wěi - грандиозный), 英雄 (yīng xióng - герой)"></button>
+                    data-char="尺" data-py="chǐ" data-meaning="Линейка" data-words="尺子 (chǐ zi - линейка), 尺寸 (chǐ cùn - размер)"></button>
             
-            <!-- 5. Нижняя правая (雁) -->
+            <!-- 5. Нижняя правая (居) -->
             <button class="hotspot" style="top: 66%; left: 77%;" 
-                    data-char="雁" data-py="yàn" data-meaning="Дикий гусь" data-words="大雁 (dà yàn - дикий гусь), 雁群 (yàn qún - стая гусей)"></button>
+                    data-char="居" data-py="jū" data-meaning="Жить" data-words="居住 (jū zhù - проживать), 邻居 (lín jū - сосед)"></button>
             
-            <!-- 6. Нижняя по центру (谁) -->
+            <!-- 6. Нижняя по центру (尽) -->
             <button class="hotspot" style="top: 71%; left: 50%;" 
-                    data-char="谁" data-py="shéi / shuí" data-meaning="Кто" data-words="谁的 (shéi de - чей), 是谁 (shì shéi - кто это)"></button>
+                    data-char="尽" data-py="jìn" data-meaning="Исчерпывать" data-words="尽量 (jǐn liàng - по возможности), 尽头 (jìn tóu - конец)"></button>
             
-            <!-- 7. Нижняя левая (雕) -->
+            <!-- 7. Нижняя левая (属) -->
             <button class="hotspot" style="top: 66%; left: 23%;" 
-                    data-char="雕" data-py="diāo" data-meaning="Орел / гравировать" data-words="雕刻 (diāo kè - гравировка), 雕像 (diāo xiàng - статуя)"></button>
+                    data-char="属" data-py="shǔ" data-meaning="Принадлежать" data-words="属于 (shǔ yú - принадлежать), 家属 (jiā shǔ - родственники)"></button>
             
-            <!-- 8. Средняя левая (雌) -->
+            <!-- 8. Средняя левая (局) -->
             <button class="hotspot" style="top: 50%; left: 18%;" 
-                    data-char="雌" data-py="cí" data-meaning="Самка" data-words="雌性 (cí xìng - женский пол), 雌鸟 (cí niǎo - самка птицы)"></button>
+                    data-char="局" data-py="jú" data-meaning="Бюро" data-words="局长 (jú zhǎng - начальник бюро), 结局 (jié jú - финал)"></button>
             
-            <!-- 9. Верхняя левая (集) -->
+            <!-- 9. Верхняя левая (展) -->
             <button class="hotspot" style="top: 34%; left: 23%;" 
-                    data-char="集" data-py="jí" data-meaning="Собирать" data-words="集体 (jí tǐ - коллектив), 集合 (jí hé - собираться)"></button>
+                    data-char="展" data-py="zhǎn" data-meaning="Выставка" data-words="展览 (zhǎn lǎn - выставка), 开展 (kāi zhǎn - развертывать)"></button>
         </div>
 
         <!-- Панель -->
         <div class="info-panel" id="infoPanel">
-            <div class="char-display" id="displayChar">隹</div>
+            <div class="char-display" id="displayChar">尸</div>
             <div class="text-display">
                 <span id="displayPy">Нажмите на карточку</span>
                 <span id="displayMeaning"></span>
